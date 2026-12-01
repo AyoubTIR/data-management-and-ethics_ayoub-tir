@@ -1,0 +1,32 @@
+             check_name              | rows_left 
+-------------------------------------+-----------
+ raw.customers (ids)                 |         0
+ raw.customers (email/phone/name)    |         0
+ raw.orders (linked to her)          |         0
+ raw.support_tickets (ids)           |         0
+ raw.support_tickets (free text)     |         0
+ raw.marketing_campaign_export       |         0
+ analytics.customers                 |         0
+ analytics.orders (linked to her)    |         0
+ views (masked / marketing)          |         0
+ governance.erasure_log (PII in log) |         0
+(10 rows)
+
+                      kept                      | count 
+------------------------------------------------+-------
+ kept: orders with customer_id NULL             |     9
+ kept: payments of those orders with card_last4 |     0
+(2 rows)
+
+ log_id |  request_id   |          executed_at          |  executed_by   |          table_name           |             action             | rows_affected 
+--------+---------------+-------------------------------+----------------+-------------------------------+--------------------------------+---------------
+      1 | DSAR-2026-014 | 2026-12-01 09:00:56.328261+00 | shopfast_admin | raw.payments                  | ANONYMISE (card_last4 = NULL)  |             9
+      2 | DSAR-2026-014 | 2026-12-01 09:00:56.328261+00 | shopfast_admin | raw.orders                    | ANONYMISE (customer_id = NULL) |             9
+      3 | DSAR-2026-014 | 2026-12-01 09:00:56.328261+00 | shopfast_admin | raw.order_items               | KEEP                           |            15
+      4 | DSAR-2026-014 | 2026-12-01 09:00:56.328261+00 | shopfast_admin | raw.support_tickets           | DELETE                         |             2
+      5 | DSAR-2026-014 | 2026-12-01 09:00:56.328261+00 | shopfast_admin | raw.marketing_campaign_export | DELETE                         |             1
+      6 | DSAR-2026-014 | 2026-12-01 09:00:56.328261+00 | shopfast_admin | analytics.orders              | ANONYMISE (customer_id = NULL) |             9
+      7 | DSAR-2026-014 | 2026-12-01 09:00:56.328261+00 | shopfast_admin | analytics.customers           | DELETE                         |             2
+      8 | DSAR-2026-014 | 2026-12-01 09:00:56.328261+00 | shopfast_admin | raw.customers                 | DELETE                         |             2
+(8 rows)
+
