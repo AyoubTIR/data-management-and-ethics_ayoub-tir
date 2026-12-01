@@ -1,0 +1,17 @@
+table,column,personal_data_Y_N,category_identifier_contact_demographic_financial_freetext_none,classification_public_internal_confidential_restricted,why,who_may_see_it_in_clear,masking_rule_for_others
+customers,customer_id,Y,identifier,confidential,pseudonym but it links all the data of one person so it is still personal data,support / analysts, salted hash for data science
+customers,first_name,Y,identifier,confidential,direct identifier,support / marketing (consented customers only),first letter only (C.)
+customers,last_name,Y,identifier,confidential,direct identifier,support only,hide
+customers,email,Y,contact,confidential,direct identifier and lets us contact the person,support / marketing (consented customers only),c***@orange.fr
+customers,phone,Y,contact,confidential,direct identifier and lets us call the person,support only (French support sees French customers only),hide
+customers,birth_date,Y,demographic,restricted,quasi-identifier - with postal code and city it can find one person,nobody in clear (only for age checks),birth decade (1990s)
+customers,address,Y,contact,confidential,says where the person lives so it identifies her directly,support / logistics for delivery only,hide
+customers,city,Y,demographic,internal,quasi-identifier - harmless alone but identifying with birth date or postal code,support / logistics,keep for analysts
+customers,postal_code,Y,demographic,confidential,quasi-identifier - very precise when combined with birth year and loyalty tier,support / logistics,2 first digits only (department 75)
+customers,country,N,demographic,internal,4 countries only so it cannot find a person alone,everybody inside ShopFast,no masking
+customers,marketing_consent,Y,none,confidential,legal proof of consent (GDPR lawful basis), marketing / DPO, no masking but only used as a filter in the marketing view
+customers,loyalty_tier,Y,demographic,internal,linked to the customer but not sensitive (only 4 values),analysts / marketing / support,no masking
+payments,card_last4,Y,financial,confidential, part of a card number which is not enough to pay but it helps to identify a payment (PCI-DSS),support and finance only,hide (show **** )
+payments,amount,Y,financial,internal,linked to a customer through the order but not sensitive alone,finance / analysts,no masking (only aggregated for other teams)
+support_tickets,message,Y,freetext,restricted,free text written by customers which can contain phone numbers and names inside so anything can be there,support agents only,redact with Presidio before any other use
+support_tickets,agent_notes,Y,freetext,restricted,agents write birth dates and identity checks in it (ex: Customer born 1949-05-28),support agents only,redact with Presidio before any other use
