@@ -13,3 +13,8 @@ logs/
 dbt_packages/
 *.duckdb
 *.duckdb.wal
+
+# group project (own repo) and presentation files
+AuriMerge/
+Project/
+presentation/
